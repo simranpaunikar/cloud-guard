@@ -1,0 +1,3 @@
+boto3>=1.34
+moto>=5.0   # only for make_sample.py and tests
+pytest

@@ -1,0 +1,232 @@
+[
+  {
+    "check": "IAM-1",
+    "area": "Identity",
+    "title": "Root account has no access keys",
+    "severity": "CRITICAL",
+    "resource": "root",
+    "passed": true,
+    "detail": "Root access keys give unlimited, unrestricted API access if leaked",
+    "fix": "Delete root access keys in the console: Security credentials -> Access keys"
+  },
+  {
+    "check": "IAM-2",
+    "area": "Identity",
+    "title": "Root account protected by MFA",
+    "severity": "CRITICAL",
+    "resource": "root",
+    "passed": false,
+    "detail": "A stolen root password alone gives full control of the account",
+    "fix": "Enable MFA on the root user: console -> Security credentials -> Assign MFA device"
+  },
+  {
+    "check": "IAM-3",
+    "area": "Identity",
+    "title": "Console users have MFA",
+    "severity": "HIGH",
+    "resource": "aoife.dev",
+    "passed": false,
+    "detail": "aoife.dev can sign in to the console with a password only",
+    "fix": "aws iam enable-mfa-device --user-name aoife.dev --serial-number <mfa-arn> --authentication-code1 <code> --authentication-code2 <code>"
+  },
+  {
+    "check": "IAM-3",
+    "area": "Identity",
+    "title": "Console users have MFA",
+    "severity": "HIGH",
+    "resource": "sean.ops",
+    "passed": true,
+    "detail": "sean.ops can sign in to the console with a password only",
+    "fix": "aws iam enable-mfa-device --user-name sean.ops --serial-number <mfa-arn> --authentication-code1 <code> --authentication-code2 <code>"
+  },
+  {
+    "check": "IAM-4",
+    "area": "Identity",
+    "title": "Access keys rotated within 90 days",
+    "severity": "MEDIUM",
+    "resource": "ci-deploy/6TPI",
+    "passed": true,
+    "detail": "key is 0 days old",
+    "fix": "aws iam create-access-key --user-name ci-deploy  # then delete the old key"
+  },
+  {
+    "check": "IAM-5",
+    "area": "Identity",
+    "title": "Password policy requires 14+ characters",
+    "severity": "MEDIUM",
+    "resource": "account",
+    "passed": false,
+    "detail": "minimum length is 8",
+    "fix": "aws iam update-account-password-policy --minimum-password-length 14 --require-symbols --require-numbers"
+  },
+  {
+    "check": "S3-1",
+    "area": "Storage",
+    "title": "Bucket is not publicly readable",
+    "severity": "CRITICAL",
+    "resource": "medisync-patient-exports",
+    "passed": false,
+    "detail": "anyone on the internet can list and download its objects",
+    "fix": "aws s3api put-public-access-block --bucket medisync-patient-exports --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+  },
+  {
+    "check": "S3-3",
+    "area": "Storage",
+    "title": "Versioning enabled (ransomware recovery)",
+    "severity": "MEDIUM",
+    "resource": "medisync-patient-exports",
+    "passed": false,
+    "detail": "deleted or encrypted objects cannot be recovered",
+    "fix": "aws s3api put-bucket-versioning --bucket medisync-patient-exports --versioning-configuration Status=Enabled"
+  },
+  {
+    "check": "S3-1",
+    "area": "Storage",
+    "title": "Bucket is not publicly readable",
+    "severity": "CRITICAL",
+    "resource": "medisync-backups",
+    "passed": true,
+    "detail": "anyone on the internet can list and download its objects",
+    "fix": "aws s3api put-public-access-block --bucket medisync-backups --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+  },
+  {
+    "check": "S3-2",
+    "area": "Storage",
+    "title": "Block Public Access is enabled",
+    "severity": "MEDIUM",
+    "resource": "medisync-backups",
+    "passed": true,
+    "detail": "not public today, but nothing stops someone making it public by mistake",
+    "fix": "aws s3api put-public-access-block --bucket medisync-backups --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+  },
+  {
+    "check": "S3-3",
+    "area": "Storage",
+    "title": "Versioning enabled (ransomware recovery)",
+    "severity": "MEDIUM",
+    "resource": "medisync-backups",
+    "passed": true,
+    "detail": "deleted or encrypted objects cannot be recovered",
+    "fix": "aws s3api put-bucket-versioning --bucket medisync-backups --versioning-configuration Status=Enabled"
+  },
+  {
+    "check": "S3-1",
+    "area": "Storage",
+    "title": "Bucket is not publicly readable",
+    "severity": "CRITICAL",
+    "resource": "medisync-trail-logs",
+    "passed": true,
+    "detail": "anyone on the internet can list and download its objects",
+    "fix": "aws s3api put-public-access-block --bucket medisync-trail-logs --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+  },
+  {
+    "check": "S3-2",
+    "area": "Storage",
+    "title": "Block Public Access is enabled",
+    "severity": "MEDIUM",
+    "resource": "medisync-trail-logs",
+    "passed": false,
+    "detail": "not public today, but nothing stops someone making it public by mistake",
+    "fix": "aws s3api put-public-access-block --bucket medisync-trail-logs --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+  },
+  {
+    "check": "S3-3",
+    "area": "Storage",
+    "title": "Versioning enabled (ransomware recovery)",
+    "severity": "MEDIUM",
+    "resource": "medisync-trail-logs",
+    "passed": false,
+    "detail": "deleted or encrypted objects cannot be recovered",
+    "fix": "aws s3api put-bucket-versioning --bucket medisync-trail-logs --versioning-configuration Status=Enabled"
+  },
+  {
+    "check": "EBS-1",
+    "area": "Storage",
+    "title": "Disk volumes encrypted",
+    "severity": "MEDIUM",
+    "resource": "vol-bf792803162a976d6",
+    "passed": false,
+    "detail": "100 GB volume stored unencrypted",
+    "fix": "aws ec2 enable-ebs-encryption-by-default  # then migrate via an encrypted snapshot copy"
+  },
+  {
+    "check": "EBS-1",
+    "area": "Storage",
+    "title": "Disk volumes encrypted",
+    "severity": "MEDIUM",
+    "resource": "vol-6c5a504aa393d0897",
+    "passed": true,
+    "detail": "50 GB volume stored unencrypted",
+    "fix": "aws ec2 enable-ebs-encryption-by-default  # then migrate via an encrypted snapshot copy"
+  },
+  {
+    "check": "RDS-1",
+    "area": "Storage",
+    "title": "Database not publicly accessible",
+    "severity": "CRITICAL",
+    "resource": "medisync-patients-db",
+    "passed": false,
+    "detail": "postgres database has a public endpoint",
+    "fix": "aws rds modify-db-instance --db-instance-identifier medisync-patients-db --no-publicly-accessible --apply-immediately"
+  },
+  {
+    "check": "RDS-2",
+    "area": "Storage",
+    "title": "Database storage encrypted",
+    "severity": "HIGH",
+    "resource": "medisync-patients-db",
+    "passed": false,
+    "detail": "data at rest is unencrypted (an encryption-at-rest expectation under GDPR Art. 32 / HIPAA)",
+    "fix": "Snapshot medisync-patients-db, copy the snapshot with --kms-key-id, restore from the encrypted copy"
+  },
+  {
+    "check": "LOG-1",
+    "area": "Logging",
+    "title": "CloudTrail is recording API activity",
+    "severity": "HIGH",
+    "resource": "account",
+    "passed": false,
+    "detail": "no audit log: an incident could not be investigated",
+    "fix": "aws cloudtrail start-logging --name medisync-trail"
+  },
+  {
+    "check": "LOG-2",
+    "area": "Logging",
+    "title": "CloudTrail covers all regions",
+    "severity": "MEDIUM",
+    "resource": "account",
+    "passed": false,
+    "detail": "activity in other regions (a common attacker trick) is not recorded",
+    "fix": "aws cloudtrail update-trail --name medisync-trail --is-multi-region-trail"
+  },
+  {
+    "check": "NET-1",
+    "area": "Networking",
+    "title": "No admin or database ports open to the internet",
+    "severity": "CRITICAL",
+    "resource": "default (4c45a3)",
+    "passed": true,
+    "detail": "",
+    "fix": "remove the 0.0.0.0/0 rule and allow only your office / VPN range"
+  },
+  {
+    "check": "NET-1",
+    "area": "Networking",
+    "title": "No admin or database ports open to the internet",
+    "severity": "CRITICAL",
+    "resource": "admin-access (3d4132)",
+    "passed": false,
+    "detail": "0.0.0.0/0 can reach SSH (22), PostgreSQL (5432)",
+    "fix": "aws ec2 revoke-security-group-ingress --group-id sg-f275aab4f8d3d4132 --protocol tcp --port 22 --cidr 0.0.0.0/0\naws ec2 revoke-security-group-ingress --group-id sg-f275aab4f8d3d4132 --protocol tcp --port 5432 --cidr 0.0.0.0/0"
+  },
+  {
+    "check": "NET-1",
+    "area": "Networking",
+    "title": "No admin or database ports open to the internet",
+    "severity": "CRITICAL",
+    "resource": "web-public (c9d18c)",
+    "passed": true,
+    "detail": "",
+    "fix": "remove the 0.0.0.0/0 rule and allow only your office / VPN range"
+  }
+]

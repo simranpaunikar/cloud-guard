@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>cloud-guard · AWS security report</title>
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--line:#1f2a3d;--text:#e6edf7;--mute:#8b98ad;--acc:#ffb84d}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,#2b2110 0,var(--bg) 60%);color:var(--text);
+font:15px/1.5 ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif} .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.brand{font:700 26px/1 ui-monospace,Consolas,monospace} .brand span{color:var(--acc)} .sub{color:var(--mute);font-size:13px;margin-top:6px}
+code{font-family:ui-monospace,Consolas,monospace}
+.pill{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;font:600 12px ui-monospace,monospace;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.top{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-bottom:22px} .panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.panel{padding:18px 20px} h2{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);margin:0 0 14px}
+.gauge{width:170px;display:block;margin:0 auto} .track{fill:none;stroke:#1f2a3d;stroke-width:11}
+.val{fill:none;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.sc{fill:var(--text);font:700 34px ui-monospace,monospace;text-anchor:middle} .gr{font:700 11px ui-monospace,monospace;text-anchor:middle;letter-spacing:1.5px}
+.area{display:grid;grid-template-columns:110px 1fr 100px;gap:12px;align-items:center;margin-bottom:12px}
+.track2{height:10px;background:#2a1a24;border-radius:5px;overflow:hidden} .track2 i{display:block;height:100%;background:#3ddc97;border-radius:5px}
+.ac{color:var(--mute);font-size:13px;font-family:ui-monospace,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:14px;margin-bottom:22px}
+.card{padding:16px 18px;border-left:4px solid var(--c)} .row{display:flex;gap:10px;align-items:center}
+.sev{font:700 11px ui-monospace,monospace;letter-spacing:1px;color:var(--c)} .id{font:600 12px ui-monospace,monospace;color:var(--acc)}
+.area-tag{margin-left:auto;font-size:12px;color:var(--mute)} .card h3{margin:6px 0 2px;font-size:16px} .res code{color:#c7d2e3;font-size:13px}
+.card p{margin:6px 0 10px;color:#c7d2e3;font-size:14px}
+.fix{background:#0a0e16;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;overflow-wrap:anywhere}
+.fix span{display:block;color:#3ddc97;font:700 10px ui-monospace,monospace;letter-spacing:1.5px;margin-bottom:3px}
+.fix code{color:#e6edf7;white-space:pre-wrap} ul.passed{list-style:none;margin:0;padding:0;columns:2;font-size:13px;color:#9fdcbf} .passed li{padding:3px 0;break-inside:avoid}
+.passed code{color:var(--mute)} footer{color:var(--mute);font-size:12px;text-align:center;margin-top:30px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.cards{grid-template-columns:1fr}ul.passed{columns:1}}
+</style></head><body><div class="wrap">
+<header><div><div class="brand">cloud<span>-</span>guard <span>▍</span></div>
+<div class="sub">AWS security posture · medisync (fictional health-tech, simulated) · eu-west-1 · collected 2026-12-03 20:56 UTC</div></div><div><span class="pill" style="--c:#ff4d6d">4 CRITICAL</span><span class="pill" style="--c:#ffb84d">3 HIGH</span><span class="pill" style="--c:#4dd2ff">6 MEDIUM</span></div></header>
+<div class="top"><section class="panel"><svg viewBox="0 0 130 130" class="gauge"><circle cx="65" cy="65" r="52" class="track"/><circle cx="65" cy="65" r="52" stroke="#ff8a4d" stroke-dasharray="156.8 326.7" class="val"/><text x="65" y="66" class="sc">48</text><text x="65" y="86" class="gr" fill="#ff8a4d">GRADE D</text></svg></section>
+<section class="panel"><h2>23 checks · 10 passed · 13 failed</h2><div class="area"><div class="an">Identity</div><div class="track2"><i style="width:50%"></i></div><div class="ac">3/6 passed</div></div><div class="area"><div class="an">Storage</div><div class="track2"><i style="width:42%"></i></div><div class="ac">5/12 passed</div></div><div class="area"><div class="an">Logging</div><div class="track2"><i style="width:0%"></i></div><div class="ac">0/2 passed</div></div><div class="area"><div class="an">Networking</div><div class="track2"><i style="width:67%"></i></div><div class="ac">2/3 passed</div></div></section></div>
+<h2>Findings · with the command to fix each one</h2><section class="cards"><article class="card" style="--c:#ff4d6d">
+  <div class="row"><span class="sev">CRITICAL</span><span class="id">IAM-2</span><span class="area-tag">Identity</span></div>
+  <h3>Root account protected by MFA</h3><div class="res"><code>root</code></div>
+  <p>A stolen root password alone gives full control of the account</p><div class="fix"><span>Fix</span><code>Enable MFA on the root user: console -&gt; Security credentials -&gt; Assign MFA device</code></div></article><article class="card" style="--c:#ff4d6d">
+  <div class="row"><span class="sev">CRITICAL</span><span class="id">NET-1</span><span class="area-tag">Networking</span></div>
+  <h3>No admin or database ports open to the internet</h3><div class="res"><code>admin-access (3d4132)</code></div>
+  <p>0.0.0.0/0 can reach SSH (22), PostgreSQL (5432)</p><div class="fix"><span>Fix</span><code>aws ec2 revoke-security-group-ingress --group-id sg-f275aab4f8d3d4132 --protocol tcp --port 22 --cidr 0.0.0.0/0
+aws ec2 revoke-security-group-ingress --group-id sg-f275aab4f8d3d4132 --protocol tcp --port 5432 --cidr 0.0.0.0/0</code></div></article><article class="card" style="--c:#ff4d6d">
+  <div class="row"><span class="sev">CRITICAL</span><span class="id">RDS-1</span><span class="area-tag">Storage</span></div>
+  <h3>Database not publicly accessible</h3><div class="res"><code>medisync-patients-db</code></div>
+  <p>postgres database has a public endpoint</p><div class="fix"><span>Fix</span><code>aws rds modify-db-instance --db-instance-identifier medisync-patients-db --no-publicly-accessible --apply-immediately</code></div></article><article class="card" style="--c:#ff4d6d">
+  <div class="row"><span class="sev">CRITICAL</span><span class="id">S3-1</span><span class="area-tag">Storage</span></div>
+  <h3>Bucket is not publicly readable</h3><div class="res"><code>medisync-patient-exports</code></div>
+  <p>anyone on the internet can list and download its objects</p><div class="fix"><span>Fix</span><code>aws s3api put-public-access-block --bucket medisync-patient-exports --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true</code></div></article><article class="card" style="--c:#ffb84d">
+  <div class="row"><span class="sev">HIGH</span><span class="id">IAM-3</span><span class="area-tag">Identity</span></div>
+  <h3>Console users have MFA</h3><div class="res"><code>aoife.dev</code></div>
+  <p>aoife.dev can sign in to the console with a password only</p><div class="fix"><span>Fix</span><code>aws iam enable-mfa-device --user-name aoife.dev --serial-number &lt;mfa-arn&gt; --authentication-code1 &lt;code&gt; --authentication-code2 &lt;code&gt;</code></div></article><article class="card" style="--c:#ffb84d">
+  <div class="row"><span class="sev">HIGH</span><span class="id">LOG-1</span><span class="area-tag">Logging</span></div>
+  <h3>CloudTrail is recording API activity</h3><div class="res"><code>account</code></div>
+  <p>no audit log: an incident could not be investigated</p><div class="fix"><span>Fix</span><code>aws cloudtrail start-logging --name medisync-trail</code></div></article><article class="card" style="--c:#ffb84d">
+  <div class="row"><span class="sev">HIGH</span><span class="id">RDS-2</span><span class="area-tag">Storage</span></div>
+  <h3>Database storage encrypted</h3><div class="res"><code>medisync-patients-db</code></div>
+  <p>data at rest is unencrypted (an encryption-at-rest expectation under GDPR Art. 32 / HIPAA)</p><div class="fix"><span>Fix</span><code>Snapshot medisync-patients-db, copy the snapshot with --kms-key-id, restore from the encrypted copy</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">EBS-1</span><span class="area-tag">Storage</span></div>
+  <h3>Disk volumes encrypted</h3><div class="res"><code>vol-bf792803162a976d6</code></div>
+  <p>100 GB volume stored unencrypted</p><div class="fix"><span>Fix</span><code>aws ec2 enable-ebs-encryption-by-default  # then migrate via an encrypted snapshot copy</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">IAM-5</span><span class="area-tag">Identity</span></div>
+  <h3>Password policy requires 14+ characters</h3><div class="res"><code>account</code></div>
+  <p>minimum length is 8</p><div class="fix"><span>Fix</span><code>aws iam update-account-password-policy --minimum-password-length 14 --require-symbols --require-numbers</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">LOG-2</span><span class="area-tag">Logging</span></div>
+  <h3>CloudTrail covers all regions</h3><div class="res"><code>account</code></div>
+  <p>activity in other regions (a common attacker trick) is not recorded</p><div class="fix"><span>Fix</span><code>aws cloudtrail update-trail --name medisync-trail --is-multi-region-trail</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">S3-2</span><span class="area-tag">Storage</span></div>
+  <h3>Block Public Access is enabled</h3><div class="res"><code>medisync-trail-logs</code></div>
+  <p>not public today, but nothing stops someone making it public by mistake</p><div class="fix"><span>Fix</span><code>aws s3api put-public-access-block --bucket medisync-trail-logs --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">S3-3</span><span class="area-tag">Storage</span></div>
+  <h3>Versioning enabled (ransomware recovery)</h3><div class="res"><code>medisync-patient-exports</code></div>
+  <p>deleted or encrypted objects cannot be recovered</p><div class="fix"><span>Fix</span><code>aws s3api put-bucket-versioning --bucket medisync-patient-exports --versioning-configuration Status=Enabled</code></div></article><article class="card" style="--c:#4dd2ff">
+  <div class="row"><span class="sev">MEDIUM</span><span class="id">S3-3</span><span class="area-tag">Storage</span></div>
+  <h3>Versioning enabled (ransomware recovery)</h3><div class="res"><code>medisync-trail-logs</code></div>
+  <p>deleted or encrypted objects cannot be recovered</p><div class="fix"><span>Fix</span><code>aws s3api put-bucket-versioning --bucket medisync-trail-logs --versioning-configuration Status=Enabled</code></div></article></section>
+<section class="panel"><h2>Passed checks</h2><ul class="passed"><li>✔ IAM-1 Root account has no access keys <code>root</code></li><li>✔ IAM-3 Console users have MFA <code>sean.ops</code></li><li>✔ IAM-4 Access keys rotated within 90 days <code>ci-deploy/6TPI</code></li><li>✔ S3-1 Bucket is not publicly readable <code>medisync-backups</code></li><li>✔ S3-2 Block Public Access is enabled <code>medisync-backups</code></li><li>✔ S3-3 Versioning enabled (ransomware recovery) <code>medisync-backups</code></li><li>✔ S3-1 Bucket is not publicly readable <code>medisync-trail-logs</code></li><li>✔ EBS-1 Disk volumes encrypted <code>vol-6c5a504aa393d0897</code></li><li>✔ NET-1 No admin or database ports open to the internet <code>default (4c45a3)</code></li><li>✔ NET-1 No admin or database ports open to the internet <code>web-public (c9d18c)</code></li></ul></section>
+<footer>Generated by cloud-guard · read-only audit · checks follow the CIS AWS Foundations Benchmark areas</footer>
+</div></body></html>
